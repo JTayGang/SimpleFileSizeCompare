@@ -1,0 +1,94 @@
+# Summary: Adds an evidence-based, ATS-optimized Cytellix SOC Analyst experience rewrite with research, verification notes, and metric placeholders.
+# Files changed: patches/worker-2-cytellix-experience.patch
+# Shared files changed: none
+
+--- a/patches/worker-2-cytellix-experience.patch
++++ b/patches/worker-2-cytellix-experience.patch
+@@ -0,0 +1,87 @@
++# Cytellix experience rewrite proposal
++
++## Source basis and scope
++
++- Source of truth: `Cybersecurity_Resume_Profile.docx:37-42` (employer, location, dates, title, and the four existing Cytellix bullets).
++- Supporting profile context: `Cybersecurity_Resume_Profile.docx:28-29` (existing SOC, SIEM, vulnerability-assessment, threat-investigation, and incident-response positioning).
++- Tool inventory cross-check: `Cybersecurity_Resume_Profile.docx:59`. Only IBM QRadar, Microsoft Sentinel, Nessus, and Zendesk are explicitly tied to Cytellix in lines 39-42. The other tools in the global skills inventory are not attributed to this job here.
++- Scope is limited to rewriting the four Cytellix bullets. Employer, role, location, and dates remain unchanged. No other employment entry or resume section is changed.
++
++## Proposed ATS-optimized replacement
++
++Cytellix | Tempe, AZ | June 2022 – August 2023
++
++Cybersecurity SOC Analyst
++
++- Monitored and analyzed real-time security events in IBM QRadar and Microsoft Sentinel SIEM platforms to identify potential threats and support security investigations.
++- Conducted remote vulnerability assessments with Nessus and investigated security alerts to identify potential threats and support mitigation.
++- Maintained VPN service stability and performance, and produced reports on service availability and operational metrics.
++- Tracked incidents through Zendesk and proprietary CRM systems, coordinating escalations and customer communications.
++
++## Why this wording
++
++- **SIEM monitoring and investigation:** The source explicitly states real-time event monitoring and analysis in QRadar and Sentinel. IBM describes QRadar as correlating events/flows into offenses and providing event, source/destination, and offense-rule context for investigations. Microsoft Sentinel organizes alerts and evidence into incidents with timelines, entities, and underlying logs. The bullet communicates analysis and threat-investigation purpose without claiming custom rule development, KQL hunting, or response automation.
++- **Vulnerability assessment:** The source explicitly states remote assessments with Nessus and alert investigation to identify and help mitigate threats. Tenable's Nessus documentation describes scan findings by host and vulnerability, including plugin details, severity, output, and remediation guidance. The bullet deliberately does not claim a particular scan template, credentialed scanning, CVSS/VPR prioritization, remediation ownership, or successful retesting.
++- **VPN operations and reporting:** The source supports VPN stability/performance responsibilities and service-availability/operational-metric reporting. Industry VPN monitoring references include tunnel state/uptime, latency, packet loss, jitter, and throughput, but the source does not specify which measures were collected. The bullet retains the verified broad scope rather than naming unconfirmed metrics or troubleshooting/configuration tasks.
++- **Incident tracking and escalation:** The source explicitly names Zendesk, proprietary CRM systems, incident tracking, escalation, and customer communication. The bullet combines these into an action-oriented statement without claiming a particular Zendesk automation, SLA, severity matrix, or end-to-end incident ownership.
++
++The four bullets follow an action + technology/method + operational purpose structure. They retain the technical keywords most likely to be searched for this experience (SOC, SIEM, IBM QRadar, Microsoft Sentinel, Nessus, vulnerability assessment, VPN, Zendesk, incident tracking, escalation, customer communication) while avoiding unsupported outcomes.
++
++## Industry and product research
++
++1. **NICE Framework / SOC role terminology** — NIST SP 800-181 defines the Cyber Defense Analyst as analyzing data from cyber-defense tools to mitigate threats. Its tasks include log analysis, incident triage, trend analysis/reporting, event correlation, alert analysis, and tracking/documenting incidents. This supports the role vocabulary, but it does not prove that every listed task was part of this individual's duties. Add terms such as *triage*, *correlation*, or *incident documentation* to the bullets only after confirmation.
++   - https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-181.pdf
++   - Relevant task identifiers include T0161 (log analysis), T0163 (incident triage), T0164 (trend analysis/reporting), T0166 (event correlation), T0214 (network-alert analysis), and T0233 (tracking/documenting incidents).
++2. **Incident handling during the employment period** — NIST SP 800-61 Rev. 2 (published 2012; withdrawn in April 2025 and superseded by Rev. 3) was the applicable NIST incident-handling guide during 2022-2023. It emphasizes analyzing and correlating information, documenting investigations/evidence, prioritizing based on impact, and reporting incidents to appropriate internal or external parties. This supports describing documented escalation workflows, but does not establish the employee's decision authority or response actions.
++   - https://csrc.nist.gov/pubs/sp/800/61/r2/final
++   - https://nvlpubs.nist.gov/nistpubs/specialpublications/nist.sp.800-61r2.pdf
++3. **Cytellix SOC / managed-services context** — Cytellix's public SOC page describes a managed SOC offering with continuous monitoring, security tooling, and vulnerability scanning. This is useful context for the employer's service-provider environment, but the live page is not proof of the exact delivery model, staffing, tooling, or responsibilities during June 2022-August 2023. The resume's own statements remain the evidence for the bullets.
++   - https://www.cytellix.com/Security-Operations-Center-SOC
++   - https://www.cytellix.com/Cytellix-Managed-Detection-Response-MDR
++4. **IBM QRadar** — IBM documentation explains that rules correlate events and flows into offenses; investigation uses offense details, event information, source/destination context, raw payloads, and contributing rules. This validates the technical phrasing *SIEM event analysis* and *security investigation*. It does not prove the employee configured rules, tuned detections, or investigated offenses using every listed view.
++   - https://www.ibm.com/docs/en/qradar-common?topic=app-investigating-threats-in-qradar
++   - https://www.ibm.com/docs/en/qradar-on-cloud?topic=management-offense-investigations
++5. **Microsoft Sentinel** — Microsoft Learn describes incidents as records that organize alerts, entities, evidence, timelines, and logs for investigation. This validates using *incident investigation* terminology when describing Sentinel work. The source does not establish whether the employee used KQL, analytics-rule creation, entity mapping, playbooks, or automation.
++   - https://learn.microsoft.com/en-us/azure/sentinel/incident-investigation
++   - https://learn.microsoft.com/en-us/azure/sentinel/investigate-incidents
++6. **Nessus** — Tenable documentation describes vulnerability findings by host and scan, with plugin data, severity, output, and remediation/solution information. This supports the wording *Nessus vulnerability assessments*; it does not establish scan scope, authenticated scanning, findings volume, or remediation verification.
++   - https://docs.tenable.com/nessus/Content/Vulnerabilities.htm
++   - https://docs.tenable.com/nessus/Content/manage-vulnerabilities.htm
++7. **Zendesk / ticket escalation** — Zendesk's public incident-management guidance describes linking customer tickets to incidents, communicating status, and routing/escalating reports when appropriate. Its ticket-workflow documentation describes incident/problem ticket views and notification triggers. These are examples of common service-ticket workflows, not evidence that this employee used those exact features or automation rules.
++   - https://support.zendesk.com/hc/en-us/articles/4408821761434-Incident-Management-part-1-How-Zendesk-service-issues-become-service-incidents
++   - https://support.zendesk.com/hc/en-us/articles/4408829669274-Workflow-How-to-track-problem-and-incident-tickets
++8. **VPN operations metrics** — Cisco VPN monitoring documentation describes tunnel status, throughput, latency/round-trip time, packet loss, jitter, and VPN connection health. These are useful prompts for recovering the actual reporting scope; none should be added as claimed metrics unless confirmed from the employee's work.
++   - https://www.cisco.com/c/en/us/td/docs/security/secure-access/secure-access-help/CiscoSecureAccessHelp/experience-insights-intro/c-Experience-Score.html
++   - https://www.cisco.com/c/en/us/td/docs/security/cdo/cloud-delivered-firewall-management-center-in-cdo/managing-firewall-threat-defense-services-with-cisco-defense-orchestrator/secure-connections-s2s-sdwan.html
++
++## Metrics opportunities — placeholders only, do not publish until verified
++
++- SIEM workload: `[X]` events/alerts reviewed per shift or month; `[Y]` investigations/offenses/incidents handled; `[Z]` customer environments or log sources supported.
++- Nessus assessments: `[N]` hosts/IPs or networks assessed; scan cadence `[weekly/monthly/etc.]`; `[A]` critical/high/medium/low findings identified; `[B]` remediation recommendations tracked or follow-up scans validated (only if actually done).
++- VPN operations: `[N]` tunnels/users/sites supported; `[C]%` availability over `[period]`; actual measures reported (for example, tunnel status, latency, packet loss, jitter, throughput); number of incidents/troubleshooting cases (only if this was part of the work).
++- Ticketing and escalation: `[T]` Zendesk/CRM tickets per month; `[E]` escalations; verified first-response or resolution time; SLA attainment (only if the role tracked or owned those measures).
++- Operational impact: any documented reduction in recurring incidents, improved availability, faster reporting/response, improved vulnerability-remediation rate, or reduced investigation backlog. Do not infer causal impact from routine duties.
++
++## Claims-verification checklist
++
++- [ ] Confirm that both IBM QRadar and Microsoft Sentinel were used personally during the Cytellix dates, and whether each was used for monitoring, event review, or deeper incident/offense investigation.
++- [ ] Confirm whether alert triage included severity/priority assignment, scope/impact assessment, false-positive validation, evidence collection, or escalation decisions. Do not add *triaged*, *prioritized*, or *correlated* unless confirmed.
++- [ ] Confirm whether the employee reviewed raw event/log details, source/destination context, Sentinel incident timelines/entities, KQL searches, or QRadar offenses. Product capability alone is not proof of hands-on use.
++- [ ] Confirm Nessus scan cadence, scope (hosts, IP ranges, sites, customer environments), authenticated vs. unauthenticated approach, findings by severity, report recipients, and whether remediation was recommended, tracked, implemented, or re-tested.
++- [ ] Confirm the actual VPN responsibilities: remote-access vs. site-to-site, tunnel/user/site counts, operational monitoring method, metrics included in reports, and whether troubleshooting, account provisioning, or configuration changes were performed.
++- [ ] Confirm Zendesk/CRM ticket volume, ticket ownership, priority/severity handling, escalation destinations, customer update responsibilities, and any measured response/resolution or SLA metrics.
++- [ ] Clarify whether mitigation was performed directly by the analyst or whether the analyst identified and escalated findings for another team/customer to remediate. The proposed wording intentionally says *support mitigation*.
++- [ ] Verify every metric against ticket exports, SIEM reports, Nessus reports, VPN availability reports, shift logs, or performance reviews before adding it to the resume.
++
++## Questions that would materially improve the bullets
++
++1. Approximately how many SIEM alerts/events did you review and how many investigations did you handle in a typical shift or month? How many separate customer environments did you support?
++2. In QRadar and Sentinel, did your work include alert triage/priority assignment, offense or incident investigation, log queries, false-positive validation, rule tuning, or only monitoring and review? Which specific activities did you personally perform?
++3. How often did you run Nessus assessments, how many hosts or IPs were in scope, and what volume/severity of findings did you identify? Did you deliver reports, track fixes, or perform validation scans?
++4. What VPN platform/type and scope did you support (remote-access or site-to-site; users/tunnels/sites)? Which availability/performance measures were in your reports, and did you troubleshoot or configure connections?
++5. Roughly how many Zendesk/CRM tickets did you manage, what teams or customers received escalations, and did you have measurable response/resolution-time or SLA responsibilities?
++6. When you identified a threat or vulnerability, did you personally perform containment/remediation, recommend an action, or document and escalate it to another team/customer?
++
++## Explicit exclusions
++
++Do not add SIEM rule creation/tuning, threat hunting, KQL queries, EDR/endpoint isolation, firewall blocking, forensic acquisition, containment/eradication ownership, VPN provisioning/configuration, named latency/loss/throughput measurements, formal SLA ownership, customer counts, ticket volumes, or response-time improvements until the employee verifies them. Do not attribute other tools from the global skills list to this employer without confirmation.

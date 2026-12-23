@@ -1,0 +1,94 @@
+# Summary: Adds research-only Mosaic451 employer history, SOC/MSSP model, dated technology cross-check, and source notes.
+# Files changed: patches/worker-3-mosaic451-company.patch
+# Shared files changed: none
+
+diff --git a/patches/worker-3-mosaic451-company.patch b/patches/worker-3-mosaic451-company.patch
+new file mode 100644
+--- /dev/null
++++ b/patches/worker-3-mosaic451-company.patch
+@@ -0,0 +1,85 @@
++# Mosaic451 employer-history research (Worker 3)
++
++## Scope and source inspection
++
++- Authoritative resume source: `Cybersecurity_Resume_Profile.docx`, Library copy opened from its exact current Library entry. The file records `Mosaic451 | Phoenix, AZ | February 2020 – October 2020`, title `Cybersecurity SOC Analyst`, and the four experience bullets at source lines 43–48. The skills block, including FortiSIEM, CrowdStrike, Swimlane, TheHive, and SQL, is at lines 57–62. The separate `.txt` alternative also exists in the Library; this report used the requested DOCX, not a similarly named file from another conversation.
++- No resume file was modified. This file is employer research only and deliberately does not rewrite or expand personal duties.
++
++## Executive finding
++
++During the stated February–October 2020 employment window, Mosaic451 was a Phoenix-based managed cybersecurity provider / MSSP with an in-house SOC and a hybrid delivery model: centralized, around-the-clock remote monitoring and response, combined with security engineers or operations personnel working alongside customer teams. Its public positioning was closer to managed security operations and consulting than to a conventional help desk or general IT staffing firm.
++
++The most contemporaneous evidence is the February 2020 Valley Metro internal audit. It describes a Mosaic451, LLC managed-security contract running July 1, 2018–June 30, 2023 and says Mosaic451 provided Valley Metro 24x7 security monitoring, incident response, and on-site information-security staff. A February 18, 2020 Mosaic451 announcement independently of the resume describes custom-built cybersecurity management, detection and response (MDR) for government and high-risk, highly regulated enterprises, with Phoenix as its primary MDR analysis center and Portland as a secondary facility.
++
++## Corporate identity and history
++
++- Use `Mosaic451` as the employer name on the resume; the legal entity appearing in public contracts is `Mosaic451, LLC`. Inc.'s 2019 company profile lists Mosaic451 as founded in 2011, based in Phoenix, Arizona, and in the 51–200 employee band. RA Capital's June 28, 2023 transaction announcement also calls the company Mosaic451, LLC and states it was founded in 2011.
++- Mosaic451 announced its Phoenix headquarters and operational facility in May 2017. The custom-built SOC reportedly tripled analyst capacity and was built for centralized visibility, alerting, and investigation. The company described `Mosaic Hybrid` as pairing its centralized SOC and 24/7 remote support with security engineers providing on-site customer support. In that 2017 announcement it also reported SOC operations in Las Vegas and Portland. A 2020 company announcement instead identifies Phoenix as its primary MDR analysis center and Portland as secondary; do not assume Las Vegas was still an active SOC in 2020 based only on the 2017 announcement.
++- The State of Arizona awarded Mosaic451 a master agreement in January 2017 for security services, open-systems server management, and data-center switching infrastructure management. The announcement made MSSP, NOC, and SOC services available to Arizona agencies and 685 cooperative members. The company said the scope included monitoring/managing security tools, patching, penetration testing, threat-vulnerability assessment, mitigation strategy, and identity/data management.
++- In June 2017, Mosaic451 announced a five-year NCPA contract for network, security, and professional services. The NCPA release states that public agencies could acquire its MSSP, NOC, SOC, and network services; the catalog included SIEM, endpoint protection, cloud/physical web gateway protection, backup/recovery, and other security services. It named CrowdStrike and Fortinet in the set of security services Mosaic451 was selected to provide/manage.
++- Subsequent identity: UltraViolet Cyber announced on April 13, 2023 that it was formed through the combination of Metmox, Mosaic451, Stage 2 Security, and W@tchTower. RA Capital, Mosaic451's transaction adviser, separately posted on June 28, 2023 that it represented Mosaic451, LLC in its sale to UltraViolet Cyber. This is a later ownership/combination event; it does not change the correct employer name for 2020. Public descriptions differ between “combination” and “sale,” which may refer to the formation announcement versus the transaction disclosure.
++
++## What Mosaic451's SOC / MSSP actually did
++
++**Evidence contemporaneous with the employment period**
++
++- The Valley Metro internal audit report is dated February 2020. It records a five-year managed-security-services contract approved April 19, 2018 and effective July 1, 2018 through June 30, 2023. The audit says Lightsquare subcontracted Mosaic451, LLC for 24x7 security monitoring, incident response, and on-site information-security staff. It separately itemizes monthly charges for security monitoring and on-site day-to-day security-operations support. This is strong independent evidence that the company was operating a hybrid, multi-customer SOC/MSSP model during the user's employment period.
++- The February 18, 2020 company announcement says Mosaic451 was placed in CRN's 2020 MSP 500 Security 100 category. It describes custom-built MDR for government and high-risk/highly regulated global enterprises, and says the Phoenix facility was its primary MDR analysis center, with Portland secondary.
++
++**Useful corroboration, but later than the employment period**
++
++- Orange County's August 9, 2022 Board staff report says John Wayne Airport's original three-year managed-security contract with Mosaic451, LLC was approved August 27, 2019. The 2022 report describes Mosaic451 as having a fully staffed, U.S.-located SOC and lists intrusion detection, log archival, monitoring, recovery, emergency response, and forensic support. It documents continued service after the user's departure, not the user's specific assignment or exact 2020 customer duties.
++- The attached 2022 technical specifications identify `Argus` as Mosaic451's SOC case-management system. They say Argus is securely deployed to AWS and built on AWS-supported software including OpenSearch, Elasticsearch, Machine Learning Services, Athena, and Lambda. The document says Mosaic451 had used Argus to manage JWA's workflow for the preceding two years. That points to AWS-hosted SOC case management at that customer from approximately 2020, but the phrase is retrospective and does not establish an exact deployment date or personal access by the user.
++- The same 2022 JWA technical scope describes log collection from Windows servers/clients and network devices, endpoint client software (with CrowdStrike given as an example), log correlation, intrusion detection/prevention, and security-event management. Treat this as later customer-scope corroboration, not proof that every 2020 Mosaic451 account used the same stack.
++
++## Technology cross-check (employer capability vs. the user's stated hands-on tools)
++
++| Technology in resume | Publicly supportable Mosaic451 connection | Safe interpretation |
++|---|---|---|
++| FortiSIEM | The 2017 NCPA service catalog names Fortinet, but does **not** specifically name FortiSIEM. FortiSIEM is Fortinet's SIEM product, but the public company material reviewed here does not establish company-wide FortiSIEM deployment. | Keep it as personal tool exposure only because it appears in the user's resume; do not call it Mosaic451's standard SIEM or imply all accounts used it. |
++| Swimlane | Swimlane existed before 2020: its January 2015 launch material describes security-operations automation/orchestration for alert handling and incident response; its 2019 material describes SOC case management, reporting, and bringing incident context together for analysts. No public Mosaic451 partnership or standard deployment was located. | Plausible SOC workflow/automation product, but the employer link is supported only by the user's own resume claim. Do not label it a company-wide platform. |
++| CrowdStrike | Strongest direct link: the June 20, 2017 NCPA announcement names CrowdStrike among the security services Mosaic451 was selected to provide/manage. The later JWA scope also references CrowdStrike endpoint client software. | Company capability is publicly corroborated. The resume can still list CrowdStrike as personal experience only if the user actually operated it. |
++| TheHive | TheHive was released in 2016 as an open-source incident-response platform used by SOC/MSSP teams. No public Mosaic451 adoption or partnership evidence was located. The later JWA contract identifies Mosaic451's own `Argus` SOC case-management system. Argus and TheHive must not be conflated. | Retain TheHive only as personally used, not as Mosaic451's documented standard case-management tool. |
++| SQL | No public company source located in this research names SQL as a Mosaic451 platform or standard operating technology. SQL is a general-purpose query language, not an employer-specific product. | Treat as the user's skill, not a company differentiator. |
++| AWS | Direct employer evidence, though documented in a 2022 JWA contract: Mosaic451's Argus SOC case-management platform was securely deployed to AWS and used AWS-supported services including OpenSearch, Elasticsearch, Athena, and Lambda; the contract says the JWA workflow had used Argus for the preceding two years. | Company use of AWS-backed SOC infrastructure is supported. Avoid claiming the user personally administered AWS infrastructure unless that was part of their work. |
++
++## Resume implications for the merge manager (without rewriting personal experience)
++
++1. Preserve the employer as `Mosaic451`, the title as `Cybersecurity SOC Analyst`, and the February–October 2020 dates from the source. `Mosaic451, LLC` is a defensible expanded legal form, but the shorter brand name is clean and consistent with the current resume.
++2. The existing framing around multi-customer threat monitoring, incident response, packet analysis, threat-intelligence feeds, SIEM workflows, and customer-facing operations is consistent with the documented nature of the employer's SOC/MDR business. That validates context, not the truth of any individual duty; retain only tasks the user personally performed.
++3. If employer context is useful, a compact descriptor such as `Phoenix-based managed detection and response provider with a hybrid 24/7 SOC model` is supported by contemporaneous sources. It is optional and should not displace achievement/experience bullets.
++4. Do not add company capabilities as personal achievements: 24/7 shift coverage, forensic investigations, threat hunting, penetration testing, vulnerability management, NOC engineering, AWS platform administration, or work for named clients should not be attributed to the user unless separately confirmed.
++5. Keep the technology list selective. CrowdStrike has an unusually strong employer-level public corroboration; Fortinet has a weaker family-level link, not proof of the FortiSIEM SKU; Swimlane and TheHive are plausible analyst tools but lack public employer-specific corroboration; SQL is a personal skill; AWS is supported as part of Mosaic451's SOC platform, but not necessarily the user's personal AWS administration.
++
++## Risks and unresolved points
++
++- No contemporaneous 2020 Mosaic451 SOC Analyst job advertisement was located in the accessible material. Later public role descriptions and customer scopes can help characterize the employer's SOC model, but must not be treated as the user's 2020 job description.
++- Company press releases are first-party descriptions and may be promotional. The strongest independent corroboration is the February 2020 Valley Metro internal audit; Inc.'s 2019 company profile and Orange County's public Board report provide additional outside records.
++- The 2022 JWA contract and Argus description are post-employment evidence. The document's “last two years” wording only supports an approximate start around 2020; it does not prove the platform was already in use for the entire February–October employment period.
++- Public evidence establishes company services and some vendor offerings, not which customers, alerts, tools, systems, or responsibilities the user personally handled. Do not add customer names or quantify the user's workload from these company records.
++
++## Sources
++
++### Independent / public records and industry reporting
++
++1. Valley Metro, *Hardware and Software Management Audit Report* (February 2020), especially printed page 6 / PDF page 8: Mosaic451 contract term, 24x7 security monitoring, incident response, and on-site information-security staff. https://vulcan-production.nyc3.cdn.digitaloceanspaces.com/pages/downloads/about/boards-directors/internal-audit/reports/hardware_and_software_management_-_march_2020_1.pdf
++2. Inc., *Mosaic451 Company Profile* (2019 Inc. 5000 profile): founded 2011, Phoenix location, leadership, and 51–200 employee band. https://www.inc.com/profile/mosaic451
++3. County of Orange / John Wayne Airport, *Approve Contract for Managed Security Services* (Board staff report, August 9, 2022), especially agenda background and Attachment E, printed pages 2 and 52: 2019 contract history, staffed domestic SOC, SOC services, Argus, AWS, and JWA workflow. https://files.ocair.com/media/2022-07/Approve%20Contract%20for%20Managed%20Security%20Services.pdf
++4. Technical.ly, *This new company wants to combine red and blue teams into a novel, purple approach* (April 13, 2023): independent reporting on the UltraViolet Cyber combination. https://technical.ly/startups/ultraviolet-cyber-combination-launch-purple-cybersecurity/
++
++### Company / transaction / vendor primary material
++
++5. Mosaic451, *Mosaic451 Recognized on CRN's 2020 MSP500 List* (February 18, 2020): MDR offering, target customer categories, Phoenix primary analysis center, Portland secondary facility. https://www.newswire.com/news/mosaic451-recognized-on-crns-2020-msp500-list-21096487
++6. Mosaic451, *Mosaic451 Opens New Cybersecurity Headquarters in Heart of Phoenix* (May 16, 2017): SOC expansion and Mosaic Hybrid model. https://www.prnewswire.com/news-releases/mosaic451-opens-new-cybersecurity-headquarters-in-heart-of-phoenix-300458049.html
++7. Mosaic451, *Mosaic451 Awarded Master Agreement by State of Arizona to Provide Security Services* (January 5, 2017): Arizona public-sector MSSP/NOC/SOC and security management scope. https://www.prnewswire.com/news-releases/mosaic451-awarded-master-agreement-by-state-of-arizona-to-provide-security-services-300386303.html
++8. Mosaic451, *Mosaic451 Awarded Contract by the National Cooperative Purchasing Alliance to Provide Security Services* (June 20, 2017): managed technology catalog, including CrowdStrike and Fortinet. https://www.prnewswire.com/news-releases/mosaic451-awarded-contract-by-the-national-cooperative-purchasing-alliance-to-provide-security-services-300476551.html
++9. UltraViolet Cyber, *UltraViolet Cyber Launches...* (April 13, 2023): states the company was created through the combination of Metmox, Mosaic451, Stage 2 Security, and W@tchTower. https://www.uvcyber.com/resources/news/ultraviolet-cyber-launches-to-help-organizations-worldwide-accelerate-readiness-and-resilience-against-cybersecurity-threats
++10. RA Capital, *Mosaic451 Acquired by UltraViolet Cyber* (June 28, 2023): transaction-adviser statement about the sale of Mosaic451, LLC. https://raca.com/mosaic451-acquired-by-ultraviolet-cyber/
++11. Swimlane, *Swimlane launches automated security operations platform* (January 21, 2015) and *Swimlane is making a big splash at RSA 2019* (January 10, 2019): vendor history and contemporaneous SOAR/SOC functionality. https://swimlane.com/blog/swimlane-launch-press-release/ ; https://swimlane.com/blog/rsa-2019/
++12. StrangeBee, *TheHive turns 5 and adopts a model shaped for the future* (October 16, 2021): states TheHive was released in 2016 and describes its incident-response/SOC role. https://strangebee.com/blog/thehive-turns-5-and-adopts-a-model-shaped-for-the-future/
++
++## Files and test status
++
++- Resume source was read only; no source document changes.
++- This research note is the only proposed file addition.
++- Tests: not applicable to this research-only patch; unified-diff applicability is checked separately by the worker.
